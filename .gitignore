@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Environment variables (.env.example stays in the repo)
+.env
+.env.*.local
+
+# Logs
+logs/
+*.log
+
+# Build and test output
+coverage/
+dist/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor folders
+.vscode/
+.idea/

@@ -1,0 +1,21 @@
+{
+  "name": "ferretary-server",
+  "version": "1.0.0",
+  "description": "server ferretary test Johan",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "nodemon src/index.js",
+    "dev:docker": "nodemon --legacy-watch src/index.js",
+    "docker": "docker build -t ferretary-server . && docker run -p 3000:3000 ferretary-server"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

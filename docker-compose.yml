@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:17-alpine
+    # POSTGRES_USER, POSTGRES_PASSWORD and POSTGRES_DB come from .env
+    env_file: .env
+    ports:
+      # Host port 5433 avoids clashing with another Postgres on 5432
+      - "5433:5432"
+    volumes:
+      # Named volume so data survives container restarts
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # Marks the container healthy once Postgres accepts connections
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file: .env
+    depends_on:
+      db:
+        # Wait until the database is ready, not just started
+        condition: service_healthy
+    volumes:
+      # Mount the project so code changes reach the container
+      - .:/app
+      # Anonymous volume keeps the container's node_modules from being overwritten
+      - /app/node_modules
+
+volumes:
+  pgdata:
